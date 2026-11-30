@@ -1,0 +1,54 @@
+\paragraph{Actualización de inspecciones.}
+\texttt{PATCH /api/v1/inspecciones/\{inspeccionId\}} cambia solo el estado. Se
+usa \texttt{PATCH} y no \texttt{PUT} porque la solicitud lleva un campo y no el
+recurso completo [E1]. Las transiciones permitidas son \texttt{INICIADA} a
+\texttt{EN\_EJECUCION} y esta a \texttt{FINALIZADA}; cualquier otra, incluida
+la repetición del estado, devuelve \texttt{409 TRANSICION\_INVALIDA} sin
+modificar la inspección. Un estado inválido o un UUID mal formado devuelven
+\texttt{400}, y una inspección inexistente, \texttt{404} [E2]. E1 solo define
+\texttt{INICIADA}; los otros dos estados son una decisión del equipo.
+
+\paragraph{Formato de errores.}
+Todas las respuestas \texttt{4xx} y \texttt{5xx} usan el esquema \texttt{Error}.
+\texttt{codigo} (estable, para programas) y \texttt{mensaje} (para personas) son
+obligatorios; \texttt{idSolicitud} repite el \texttt{X-Request-Id} de E1 y
+permite rastrear el fallo; \texttt{detalles} nombra el campo incumplido en los
+\texttt{400}. Se conserva el \texttt{codigo} de E1 y se añade \texttt{mensaje}
+porque un código solo no explica la causa. No se incluyen consultas SQL ni
+detalles internos, como exige E1 [E3].
+
+\paragraph{Autenticación.}
+\texttt{bearerAuth} declara un JWT en la cabecera \texttt{Authorization} y se
+aplica a todo el contrato, pues las cinco operaciones son protegidas. Sin token
+válido la respuesta es \texttt{401} con \texttt{WWW-Authenticate: Bearer} [E4];
+con token válido pero sin permiso, \texttt{403}. Se eligió JWT porque la
+aplicación de origen ya lo usa y FORM-TL-02 propone mantenerlo, con Identidad y
+Acceso (MS-03) como emisor [E5]. El contrato solo describe el formato: la firma
+y los permisos vigentes los verifican el Gateway y el servicio.
+
+\paragraph{Trazabilidad.}
+El cambio de estado se relaciona con RF-03 (\texttt{401} sin sesión,
+\texttt{403} sin permiso) y con RNF-06 [E5]. La referencia no asigna un RF
+numerado al cambio de estado y el inventario de origen no tiene una
+actualización de inspecciones (§18), por lo que el vínculo queda por confirmar.
+
+\paragraph{Aporte y uso de IA.}
+Eduardo Reinoso Vélez diseñó los esquemas de errores y autenticación, el
+endpoint de actualización y su solicitud de Postman. Se usó Claude (Anthropic,
+Claude Sonnet~5.5) para redactar los esquemas, el fragmento OpenAPI, la
+solicitud de Postman y el borrador de esta sección; el contrato se validó con
+\texttt{swagger-cli} y Redocly CLI y las referencias se comprobaron en el sitio
+del RFC Editor. Eduardo revisó cada decisión y referencia antes de entregarla.
+
+\paragraph{Fuentes del aporte.}
+{\small\raggedright
+[E1] L. Dusseault y J. Snell (2010), \emph{PATCH Method for HTTP}, RFC~5789.\par
+[E2] R. Fielding, M. Nottingham y J. Reschke, eds. (2022), \emph{HTTP Semantics},
+RFC~9110, §§15.5.1, 15.5.2, 15.5.4, 15.5.5 y 15.5.10.\par
+[E3] GLMR (2026), \emph{PFC RTV. Referencia integral para GA-TL-02}, §10,
+apartado 5 (errores del proveedor).\par
+[E4] M. Jones y D. Hardt (2012), \emph{The OAuth 2.0 Authorization Framework:
+Bearer Token Usage}, RFC~6750, §§2.1 y 3.\par
+[E5] GLMR (2026), \emph{PFC RTV. Referencia integral para GA-TL-02}, §§5 (RF-03),
+6 (RNF-06) y 18, y \emph{API Gateway}, FORM-TL-02, §3.\par
+}

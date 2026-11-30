@@ -40,3 +40,20 @@ Inspeccion:
     turnoId: 123
     autorizacionId: d747ef3b-ef2d-4c55-8b87-f4a91ac01234
     estado: INICIADA
+
+ActualizacionInspeccion:
+  type: object
+  required:
+    - estado
+  additionalProperties: false
+  properties:
+    estado:
+      type: string
+      enum:
+        - EN_EJECUCION
+        - FINALIZADA
+      description: >-
+        Estado al que pasa la inspección. INICIADA no es un destino válido:
+        es el estado con el que nace el registro.
+  example:
+    estado: EN_EJECUCION
