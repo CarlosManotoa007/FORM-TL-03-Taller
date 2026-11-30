@@ -1,0 +1,109 @@
+# Fragmento para integrar bajo paths en openapi.yaml.
+# Los nombres Error y bearerAuth deben coincidir con los componentes de Eduardo.
+/api/v1/inspecciones:
+  post:
+    operationId: crearInspeccion
+    tags:
+      - Inspecciones
+    summary: Registrar el inicio de una inspección
+    description: |
+      Registra una inspección cuando Turnos y Pagos confirma que el turno existe,
+      está habilitado y tiene el pago confirmado. Admite una inspección por turno.
+      Si se repite la operación con el mismo turno y la misma clave tras completarse,
+      devuelve la inspección existente. Si la autorización ya se guardó pero la
+      inspección aún no se registró, la misma clave permite completar el registro.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        description: Clave de la operación. Se conserva junto con el mismo turno en los reintentos.
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: '^[A-Za-z0-9._-]+$'
+        example: 6d243573-882e-4f8e-b858-a801391e5d91
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreacionInspeccion'
+    responses:
+      '200':
+        description: La operación ya se completó. Se recupera la inspección con los mismos identificadores.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Inspeccion'
+      '201':
+        description: El inicio se registró y la inspección quedó vinculada a la autorización.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Inspeccion'
+      '400':
+        description: El JSON, el identificador de turno o la clave de idempotencia son inválidos.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '401':
+        description: El token Bearer está ausente o no es válido.
+        headers:
+          WWW-Authenticate:
+            description: Esquema de autenticación requerido.
+            schema:
+              type: string
+            example: Bearer
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '403':
+        description: El usuario autenticado no tiene permiso para iniciar inspecciones.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '404':
+        description: El turno indicado no existe (TURNO_INEXISTENTE).
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '409':
+        description: |
+          El estado del turno o el uso de la clave impiden iniciar la inspección.
+          Códigos de E1: PAGO_NO_CONFIRMADO, TURNO_NO_HABILITADO,
+          TURNO_YA_AUTORIZADO y CLAVE_REUTILIZADA.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '500':
+        description: Ocurrió un error interno inesperado al procesar la solicitud.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '502':
+        description: La respuesta de Turnos y Pagos es inválida (RESPUESTA_TURNOS_INVALIDA).
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '503':
+        description: Turnos y Pagos, Identidad y Acceso o la persistencia local no están disponibles.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '504':
+        description: Se agotó el tiempo de espera al comunicarse con Turnos y Pagos (TURNOS_TIEMPO_AGOTADO).
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'

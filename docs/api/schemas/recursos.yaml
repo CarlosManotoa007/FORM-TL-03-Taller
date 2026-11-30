@@ -1,0 +1,42 @@
+CreacionInspeccion:
+  type: object
+  required:
+    - turnoId
+  properties:
+    turnoId:
+      type: integer
+      format: int64
+      minimum: 1
+      description: Identificador del turno que solicita iniciar la inspección.
+  example:
+    turnoId: 123
+
+Inspeccion:
+  type: object
+  required:
+    - inspeccionId
+    - turnoId
+    - autorizacionId
+    - estado
+  properties:
+    inspeccionId:
+      type: string
+      format: uuid
+      description: Identificador asignado por el servicio de Inspecciones.
+    turnoId:
+      type: integer
+      format: int64
+      minimum: 1
+      description: Identificador del turno asociado a la inspección.
+    autorizacionId:
+      type: string
+      format: uuid
+      description: Identificador de la autorización emitida por Turnos y Pagos.
+    estado:
+      type: string
+      description: Estado de la inspección. Al registrar un inicio nuevo es INICIADA.
+  example:
+    inspeccionId: b4fd4b48-f219-4f14-b44a-7cc8e1956789
+    turnoId: 123
+    autorizacionId: d747ef3b-ef2d-4c55-8b87-f4a91ac01234
+    estado: INICIADA

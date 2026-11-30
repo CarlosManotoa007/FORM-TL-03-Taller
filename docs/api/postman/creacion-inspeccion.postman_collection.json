@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "RTV - Creación de inspecciones",
+    "description": "Solicitud de Bryan para integrar en la colección del equipo. Selecciona un entorno con las variables baseUrl (origen sin barra final) y token. Conserva la clave para reintentar la misma operación.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registrar el inicio de una inspección",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/inspecciones",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "6d243573-882e-4f8e-b858-a801391e5d91"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"turnoId\": 123\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "Inspección creada",
+          "originalRequest": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/inspecciones",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "6d243573-882e-4f8e-b858-a801391e5d91"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"turnoId\": 123\n}"
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"inspeccionId\": \"b4fd4b48-f219-4f14-b44a-7cc8e1956789\",\n  \"turnoId\": 123,\n  \"autorizacionId\": \"d747ef3b-ef2d-4c55-8b87-f4a91ac01234\",\n  \"estado\": \"INICIADA\"\n}"
+        },
+        {
+          "name": "Inspección recuperada con la misma clave",
+          "originalRequest": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/inspecciones",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "6d243573-882e-4f8e-b858-a801391e5d91"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"turnoId\": 123\n}"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"inspeccionId\": \"b4fd4b48-f219-4f14-b44a-7cc8e1956789\",\n  \"turnoId\": 123,\n  \"autorizacionId\": \"d747ef3b-ef2d-4c55-8b87-f4a91ac01234\",\n  \"estado\": \"INICIADA\"\n}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+\paragraph{Creación de inspecciones.}
+\texttt{POST /api/v1/inspecciones} devuelve \texttt{201} al registrar
+el inicio y \texttt{200} si la misma clave y el mismo turno recuperan
+la inspección existente. Devuelve \texttt{400} por una entrada inválida,
+\texttt{401} por un token ausente o inválido, \texttt{403} por falta de
+permiso, \texttt{404} si el turno no existe y \texttt{409} por un
+conflicto de negocio o idempotencia. \texttt{500} identifica un fallo
+inesperado; \texttt{502}, \texttt{503} y \texttt{504} distinguen una
+respuesta inválida de la dependencia, una indisponibilidad y un tiempo
+de espera agotado, respectivamente.
+
+\paragraph{Estructuras y validaciones.}
+La solicitud exige un identificador de turno entero positivo de 64 bits
+y una clave de idempotencia de 1 a 128 caracteres. La clave permite
+reintentar sin duplicar una inspección. El esquema reutilizable de
+respuesta conserva el identificador del turno, los UUID de inspección
+y autorización, y el estado. El servicio confirma el inicio solo
+después de recibir una autorización válida y guardar la inspección.
+
+\paragraph{Trazabilidad.}
+La operación atiende la necesidad de registrar el inicio de una
+inspección autorizada (flujo crítico de E1; comunicación COM-01 de
+FORM-TL-02). La referencia de E1 no le asigna un código de requisito
+funcional numerado.
+
+\paragraph{Aporte y uso de IA.}
+Aporte de Bryan Lombeida: diseño del endpoint de creación, esquemas
+reutilizables, ejemplos en Postman y justificación técnica. Se usó
+OpenCode con IA generativa para revisar la rúbrica y el contrato de E1
+y preparar estos borradores.
