@@ -1,0 +1,10 @@
+bearerAuth:
+  type: http
+  scheme: bearer
+  bearerFormat: JWT
+  description: >-
+    Token JWT (JSON Web Token) de la sesión del usuario, enviado en la cabecera
+    Authorization con el formato "Bearer <token>". Lo emite el servicio de
+    Identidad y Acceso (MS-03). Si falta o no es válido, la API responde 401
+    con la cabecera WWW-Authenticate; si el usuario no tiene el permiso de la
+    operación, responde 403.
