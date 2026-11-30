@@ -20,7 +20,7 @@ La tabla registra la fuente de cada vínculo y el estado de su confirmación [3]
 \textbf{Operación} & \textbf{Vínculo con el PFC y estado} \\
 \hline
 Listado (Carlos) & \texttt{GET /api/v1/inspecciones}. Comparte el estado de revisión entre puestos (objetivo general, [1, §3]). El listado figura en el inventario de rutas de origen [1, §18]. RF numerado por confirmar. \\
-Creación (Bryan) & Inicio autorizado de una inspección, documentado en el contrato de E1 [1, §10]. Método, ruta final y vínculo con un RF por cotejar con su aporte. \\
+Creación (Bryan) & \texttt{POST /api/v1/inspecciones}. Registra el inicio autorizado de una inspección según E1 [1, §10] y COM-01 [4]. El flujo carece de un RF numerado en E1. \\
 Consulta por ID\newline (Kevin) & El inventario de origen incluye la consulta de una inspección por identificador [1, §18]. Ruta final y RF por cotejar con su aporte. \\
 Actualización\newline (Eduardo) & Ruta, cambio de estado permitido y RF por cotejar con su aporte. \\
 Eliminación (Kevin) & Ruta, regla de negocio para retirar el registro y RF por cotejar con su aporte. \\
@@ -42,4 +42,5 @@ DOI \texttt{10.1145/3628034.3628073}.\par
 [3] Wang et al. (2024), \emph{An empirical study on the state-of-the-art methods
 for requirement-to-code traceability link recovery}.
 DOI \texttt{10.1016/j.jksuci.2024.102118}.\par
+[4] GLMR (2026), \emph{Matriz de comunicaciones del sistema RTV}, FORM-TL-02, §2, COM-01.\par
 }

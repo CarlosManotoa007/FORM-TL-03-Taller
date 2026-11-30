@@ -2,6 +2,8 @@
   get:
     operationId: listarInspecciones
     summary: Listar inspecciones
+    tags:
+      - Inspecciones
     description: >-
       Consulta las inspecciones del centro, opcionalmente asociadas a un turno.
       El filtro se aplica antes de paginar y los registros se ordenan por
@@ -37,6 +39,7 @@
         description: Identificador del turno que debe coincidir exactamente con el de la inspección.
         schema:
           type: integer
+          format: int64
           minimum: 1
         examples:
           consultaPorTurno:
