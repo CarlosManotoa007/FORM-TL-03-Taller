@@ -1,0 +1,45 @@
+\paragraph{Listado de inspecciones.}
+El personal de atención puede acotar la consulta al turno que está atendiendo
+con \texttt{turnoId}. El ejemplo usa el turno 123 y conserva los identificadores
+ficticios de la inspección iniciada que se documentó en E1 [1]. Sin filtro, el
+cliente puede recorrer los registros por páginas. \texttt{page} empieza en 1 y
+\texttt{size} tiene un valor inicial de 20 y un máximo de 100 para acotar el
+tamaño de cada respuesta. La respuesta separa los registros de los metadatos
+de navegación [2]. \texttt{hasNext} permite decidir si se solicita otra página
+sin calcular el total. El orden por identificador usa un campo presente en E1.
+Si se agregan o eliminan inspecciones entre peticiones, pueden cambiar los
+registros que aparecen en cada página.
+
+\paragraph{Trazabilidad de las cinco operaciones.}
+La tabla registra la fuente de cada vínculo y el estado de su confirmación [3].
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.23\linewidth}p{0.70\linewidth}@{}}
+\hline
+\textbf{Operación} & \textbf{Vínculo con el PFC y estado} \\
+\hline
+Listado (Carlos) & \texttt{GET /api/v1/inspecciones}. Comparte el estado de revisión entre puestos (objetivo general, [1, §3]). El listado figura en el inventario de rutas de origen [1, §18]. RF numerado por confirmar. \\
+Creación (Bryan) & Inicio autorizado de una inspección, documentado en el contrato de E1 [1, §10]. Método, ruta final y vínculo con un RF por cotejar con su aporte. \\
+Consulta por ID\newline (Kevin) & El inventario de origen incluye la consulta de una inspección por identificador [1, §18]. Ruta final y RF por cotejar con su aporte. \\
+Actualización\newline (Eduardo) & Ruta, cambio de estado permitido y RF por cotejar con su aporte. \\
+Eliminación (Kevin) & Ruta, regla de negocio para retirar el registro y RF por cotejar con su aporte. \\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Aporte y uso de IA.}
+Carlos Manotoa Alava estuvo a cargo del listado, sus parámetros de paginación,
+la solicitud y los ejemplos de Postman, el entorno y la matriz de trazabilidad.
+Se utilizó IA generativa para localizar fuentes, preparar el borrador del
+fragmento OpenAPI y los archivos de Postman, y redactar esta sección.
+
+\paragraph{Fuentes del aporte.}
+{\small\raggedright
+[1] GLMR (2026), \emph{PFC RTV. Referencia integral para GA-TL-02}, §§3, 10 y 18.\par
+[2] Stocker y Zimmermann (2023), \emph{API Refactoring to Patterns}, §3.3.
+DOI \texttt{10.1145/3628034.3628073}.\par
+[3] Wang et al. (2024), \emph{An empirical study on the state-of-the-art methods
+for requirement-to-code traceability link recovery}.
+DOI \texttt{10.1016/j.jksuci.2024.102118}.\par
+}

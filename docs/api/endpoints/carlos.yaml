@@ -1,0 +1,124 @@
+/api/v1/inspecciones:
+  get:
+    operationId: listarInspecciones
+    summary: Listar inspecciones
+    description: >-
+      Consulta las inspecciones del centro, opcionalmente asociadas a un turno.
+      El filtro se aplica antes de paginar y los registros se ordenan por
+      inspeccionId ascendente. Cada solicitud consulta los datos disponibles
+      en ese momento. Las altas o bajas entre solicitudes pueden desplazar
+      registros de una página a otra.
+    parameters:
+      - name: page
+        in: query
+        description: Número de página, contado desde 1.
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+        example: 1
+      - name: size
+        in: query
+        description: Cantidad máxima de inspecciones en la página solicitada.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+        examples:
+          consultaPorTurno:
+            value: 20
+          consultaSinCoincidencias:
+            value: 20
+          consultaConPaginaSiguiente:
+            value: 1
+      - name: turnoId
+        in: query
+        description: Identificador del turno que debe coincidir exactamente con el de la inspección.
+        schema:
+          type: integer
+          minimum: 1
+        examples:
+          consultaPorTurno:
+            value: 123
+          consultaSinCoincidencias:
+            value: 999
+    responses:
+      '200':
+        description: >-
+          Página consultada. Si el filtro no encuentra coincidencias o la página
+          supera el último resultado, items está vacío y hasNext es false.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items, pagination]
+              properties:
+                items:
+                  type: array
+                  maxItems: 100
+                  items:
+                    $ref: '#/components/schemas/Inspeccion'
+                pagination:
+                  type: object
+                  required: [page, size, hasNext]
+                  properties:
+                    page:
+                      type: integer
+                      minimum: 1
+                      description: Número de página solicitado o aplicado por defecto.
+                    size:
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                      description: Límite de registros solicitado o aplicado por defecto.
+                    hasNext:
+                      type: boolean
+                      description: Existe al menos un resultado después de esta página con el mismo filtro y orden.
+            examples:
+              consultaPorTurno:
+                summary: Inspección del turno 123
+                value:
+                  items:
+                    - inspeccionId: b4fd4b48-f219-4f14-b44a-7cc8e1956789
+                      turnoId: 123
+                      autorizacionId: d747ef3b-ef2d-4c55-8b87-f4a91ac01234
+                      estado: INICIADA
+                  pagination:
+                    page: 1
+                    size: 20
+                    hasNext: false
+              consultaSinCoincidencias:
+                summary: El turno 999 no tiene inspecciones en el listado
+                value:
+                  items: []
+                  pagination:
+                    page: 1
+                    size: 20
+                    hasNext: false
+              consultaConPaginaSiguiente:
+                summary: Primera página de un listado que continúa
+                value:
+                  items:
+                    - inspeccionId: b4fd4b48-f219-4f14-b44a-7cc8e1956789
+                      turnoId: 123
+                      autorizacionId: d747ef3b-ef2d-4c55-8b87-f4a91ac01234
+                      estado: INICIADA
+                  pagination:
+                    page: 1
+                    size: 1
+                    hasNext: true
+      '400':
+        description: >-
+          Algún parámetro no es un entero o está fuera de su rango permitido.
+          Por ejemplo, size=101 supera el máximo de 100.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+      '500':
+        description: El servicio sufrió un fallo inesperado al consultar las inspecciones.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
