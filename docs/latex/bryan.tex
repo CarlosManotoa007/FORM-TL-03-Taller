@@ -20,11 +20,26 @@ después de recibir una autorización válida y guardar la inspección.
 \paragraph{Trazabilidad.}
 La operación atiende la necesidad de registrar el inicio de una
 inspección autorizada (flujo crítico de E1; comunicación COM-01 de
-FORM-TL-02). La referencia de E1 no le asigna un código de requisito
-funcional numerado.
+FORM-TL-02). RF-03 restringe la creación a las cuentas con el permiso
+correspondiente y RNF-06 fija el rechazo de solicitudes sin credencial
+válida [1, §§5 y 6]. La referencia de E1 no asigna un RF numerado al
+registro del inicio, por lo que ese vínculo se documenta a partir del
+flujo crítico, no de un requisito propio.
 
 \paragraph{Aporte y uso de IA.}
 Aporte de Bryan Lombeida: diseño del endpoint de creación, esquemas
 reutilizables, ejemplos en Postman y justificación técnica. Se usó
 OpenCode con IA generativa para revisar la rúbrica y el contrato de E1
 y preparar estos borradores.
+
+\paragraph{Fuentes del aporte.}
+{\small\raggedright
+[1] GLMR (2026), \emph{PFC RTV. Referencia integral para GA-TL-02}, §§5, 6 y 10.\par
+[2] R. Fielding, M. Nottingham y J. Reschke, eds. (2022), \emph{HTTP Semantics},
+RFC~9110, §§15.3.1, 15.3.2, 15.5.1, 15.5.2, 15.5.3, 15.5.5, 15.5.10, 15.6.1,
+15.6.3, 15.6.4 y 15.6.5.\par
+[3] M. Jones y D. Hardt (2012), \emph{The OAuth 2.0 Authorization Framework:
+Bearer Token Usage}, RFC~6750, §§2.1 y 3.\par
+[4] GLMR (2026), \emph{Matriz de comunicaciones del sistema RTV}, FORM-TL-02,
+§2, COM-01.\par
+}
