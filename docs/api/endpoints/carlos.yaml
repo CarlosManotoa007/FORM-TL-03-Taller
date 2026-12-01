@@ -119,9 +119,42 @@
           application/json:
             schema:
               $ref: '#/components/schemas/Error'
+            example:
+              codigo: SOLICITUD_INVALIDA
+              mensaje: El tamaño de página solicitado supera el límite.
+              detalles:
+                - campo: size
+                  motivo: Debe ser un entero entre 1 y 100.
+      '401':
+        description: El token Bearer está ausente, vencido o no es válido.
+        headers:
+          WWW-Authenticate:
+            description: Esquema de autenticación requerido.
+            schema:
+              type: string
+            example: Bearer
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+            example:
+              codigo: CREDENCIAL_INVALIDA
+              mensaje: El token está ausente o no es válido.
+      '403':
+        description: El usuario autenticado carece de permiso para listar inspecciones.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Error'
+            example:
+              codigo: PERMISO_INSUFICIENTE
+              mensaje: El usuario no tiene permiso para listar inspecciones.
       '500':
         description: El servicio sufrió un fallo inesperado al consultar las inspecciones.
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/Error'
+            example:
+              codigo: ERROR_INTERNO
+              mensaje: No se pudo consultar el listado de inspecciones.

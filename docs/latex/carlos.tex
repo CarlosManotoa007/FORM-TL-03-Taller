@@ -19,10 +19,10 @@ La tabla registra la fuente de cada vínculo y el estado de su confirmación [3]
 \hline
 \textbf{Operación} & \textbf{Vínculo con el PFC y estado} \\
 \hline
-Listado (Carlos) & \texttt{GET /api/v1/inspecciones}. Comparte el estado de revisión entre puestos (objetivo general, [1, §3]). El listado figura en el inventario de rutas de origen [1, §18]. RF numerado por confirmar. \\
+Listado (Carlos) & \texttt{GET /api/v1/inspecciones}. Comparte el estado de revisión entre puestos [1, §§3 y 18]. RF-03 restringe el acceso al listado [1, §5]. RF específico del listado por confirmar. \\
 Creación (Bryan) & \texttt{POST /api/v1/inspecciones}. Registra el inicio autorizado de una inspección según E1 [1, §10] y COM-01 [4]. El flujo carece de un RF numerado en E1. \\
 Consulta por ID\newline (Kevin) & El inventario de origen incluye la consulta de una inspección por identificador [1, §18]. Ruta final y RF por cotejar con su aporte. \\
-Actualización\newline (Eduardo) & Ruta, cambio de estado permitido y RF por cotejar con su aporte. \\
+Actualización\newline (Eduardo) & \texttt{PATCH /api/v1/inspecciones/}\linebreak[0]\texttt{\{inspeccionId\}}. Cambia el estado de una inspección. RF-03 regula el permiso y RNF-06 el control de acceso [1, §§5 y 6]. RF específico de la transición por confirmar. \\
 Eliminación (Kevin) & Ruta, regla de negocio para retirar el registro y RF por cotejar con su aporte. \\
 \hline
 \end{tabular}

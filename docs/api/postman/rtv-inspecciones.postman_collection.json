@@ -40,7 +40,17 @@
             }
           ]
         },
-        "description": "Consulta paginada de inspecciones del centro RTV. Para ver el listado completo, desactiva turnoId en los parámetros y conserva page y size."
+        "description": "Consulta paginada de inspecciones del centro RTV. Para ver el listado completo, desactiva turnoId en los parámetros y conserva page y size.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
       },
       "response": [
         {
@@ -51,6 +61,10 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
               }
             ],
             "url": {
@@ -99,6 +113,10 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
               }
             ],
             "url": {
@@ -147,6 +165,10 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
               }
             ],
             "url": {
@@ -182,6 +204,217 @@
           ],
           "cookie": [],
           "body": "{\n  \"items\": [\n    {\n      \"inspeccionId\": \"b4fd4b48-f219-4f14-b44a-7cc8e1956789\",\n      \"turnoId\": 123,\n      \"autorizacionId\": \"d747ef3b-ef2d-4c55-8b87-f4a91ac01234\",\n      \"estado\": \"INICIADA\"\n    }\n  ],\n  \"pagination\": {\n    \"page\": 1,\n    \"size\": 1,\n    \"hasNext\": true\n  }\n}"
+        },
+        {
+          "name": "Tamaño de página superior al máximo",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones?page=1&size=101&turnoId=123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "101"
+                },
+                {
+                  "key": "turnoId",
+                  "value": "123"
+                }
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"El tamaño de página solicitado supera el límite.\",\n  \"detalles\": [\n    {\n      \"campo\": \"size\",\n      \"motivo\": \"Debe ser un entero entre 1 y 100.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "Token ausente en la consulta",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones?page=1&size=20&turnoId=123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "turnoId",
+                  "value": "123"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"CREDENCIAL_INVALIDA\",\n  \"mensaje\": \"El token está ausente o no es válido.\"\n}"
+        },
+        {
+          "name": "Usuario autenticado sin permiso de consulta",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones?page=1&size=20&turnoId=123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "turnoId",
+                  "value": "123"
+                }
+              ]
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"PERMISO_INSUFICIENTE\",\n  \"mensaje\": \"El usuario no tiene permiso para listar inspecciones.\"\n}"
+        },
+        {
+          "name": "Fallo interno al consultar las inspecciones",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones?page=1&size=20&turnoId=123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "turnoId",
+                  "value": "123"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"No se pudo consultar el listado de inspecciones.\"\n}"
         }
       ]
     },
