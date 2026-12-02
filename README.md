@@ -37,6 +37,7 @@ docs/
 ├── FORM-TL-03.tex                  documento LaTeX (archivo principal)
 ├── FORM-TL-03.pdf                  PDF compilado
 ├── latex/                          sección de cada integrante
+├── referencias/                    referencias en BibTeX, un archivo por integrante
 ├── convenciones.md                 convenciones del listado paginado
 ├── api/
 │   ├── openapi.yaml                contrato OpenAPI consolidado (cinco operaciones)
@@ -48,18 +49,20 @@ docs/
 
 ## Compilar el PDF
 
-- **Compilador:** `pdflatex` (MiKTeX o TeX Live).
+- **Compilador:** `pdflatex` y `biber` (MiKTeX o TeX Live).
 - **Archivo principal:** `docs/FORM-TL-03.tex`
-- **Dependencias:** solo paquetes estándar de LaTeX (`fontenc`, `inputenc`, `geometry` e `hyperref`). Las referencias se escriben a mano en cada sección, por lo que no hace falta `biber` ni `bibtex`.
-- **Orden de comandos**, desde la carpeta `docs/` (las secciones se cargan con rutas relativas a esa carpeta):
+- **Dependencias:** paquetes estándar de LaTeX (`fontenc`, `inputenc`, `geometry` e `hyperref`) y `biblatex` con estilo IEEE, que usa `biber` como motor. Las referencias están en `docs/referencias/*.bib`, un archivo por integrante.
+- **Orden de comandos**, desde la carpeta `docs/` (las secciones y los `.bib` se cargan con rutas relativas a esa carpeta):
 
 ```
 cd docs
 pdflatex FORM-TL-03.tex
+biber FORM-TL-03
+pdflatex FORM-TL-03.tex
 pdflatex FORM-TL-03.tex
 ```
 
-El resultado es `docs/FORM-TL-03.pdf`. Se ejecuta dos veces para que se resuelvan los enlaces internos.
+El resultado es `docs/FORM-TL-03.pdf`. `biber` genera la lista de referencias y las dos últimas pasadas resuelven las citas y los enlaces internos.
 
 ## Validar el contrato
 
