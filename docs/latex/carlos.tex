@@ -1,46 +1,50 @@
 \paragraph{Listado de inspecciones.}
-El personal de atención puede acotar la consulta al turno que está atendiendo
-con \texttt{turnoId}. El ejemplo usa el turno 123 y conserva los identificadores
-ficticios de la inspección iniciada que se documentó en E1 [1]. Sin filtro, el
-cliente puede recorrer los registros por páginas. \texttt{page} empieza en 1 y
-\texttt{size} tiene un valor inicial de 20 y un máximo de 100 para acotar el
-tamaño de cada respuesta. La respuesta separa los registros de los metadatos
-de navegación [2]. \texttt{hasNext} permite decidir si se solicita otra página
-sin calcular el total. El orden por identificador usa un campo presente en E1.
-Si se agregan o eliminan inspecciones entre peticiones, pueden cambiar los
-registros que aparecen en cada página.
+El filtro opcional \texttt{turnoId} permite al personal localizar las
+inspecciones del turno que atiende. \texttt{page} empieza en 1 y
+\texttt{size} devuelve hasta 20 registros por defecto, con un máximo de 100
+por solicitud. El patrón separa los resultados de los datos de navegación
+\cite[§3.3]{carlos-stocker-zimmermann}. \texttt{hasNext} se calcula leyendo
+un registro adicional con el mismo filtro y orden por \texttt{inspeccionId}.
+Las altas o bajas entre solicitudes pueden desplazar registros entre páginas.
+Una consulta válida sin coincidencias devuelve \texttt{200} y una lista vacía.
 
-\paragraph{Trazabilidad de las cinco operaciones.}
-La tabla registra la fuente de cada vínculo y el estado de su confirmación [3].
+\noindent\begin{minipage}{\linewidth}
+\paragraph{Trazabilidad.}
+La tabla vincula cada operación con su antecedente funcional
+\cite{carlos-wang-trazabilidad}. RF-03 regula el acceso a las cinco
+operaciones \cite[§5]{eduardo-glmr-ref}. Los RF de negocio específicos
+quedan por confirmar.
 
-\begin{center}
-\small
-\begin{tabular}{@{}p{0.23\linewidth}p{0.70\linewidth}@{}}
+{\small
+\medskip
+\noindent
+\begin{tabular}{@{}p{0.45\linewidth}p{0.50\linewidth}@{}}
 \hline
-\textbf{Operación} & \textbf{Vínculo con el PFC y estado} \\
+\textbf{Método y ruta} & \textbf{Necesidad del PFC y antecedente} \\
 \hline
-Listado (Carlos) & \texttt{GET /api/v1/inspecciones}. Comparte el estado de revisión entre puestos [1, §§3 y 18]. RF-03 restringe el acceso al listado [1, §5]. RF específico del listado por confirmar. \\
-Creación (Bryan) & \texttt{POST /api/v1/inspecciones}. Registra el inicio autorizado de una inspección según E1 [1, §10] y COM-01 [4]. El flujo carece de un RF numerado en E1. \\
-Consulta por ID\newline (Kevin) & El inventario de origen incluye la consulta de una inspección por identificador [1, §18]. Ruta final y RF por cotejar con su aporte. \\
-Actualización\newline (Eduardo) & \texttt{PATCH /api/v1/inspecciones/}\linebreak[0]\texttt{\{inspeccionId\}}. Cambia el estado de una inspección. RF-03 regula el permiso y RNF-06 el control de acceso [1, §§5 y 6]. RF específico de la transición por confirmar. \\
-Eliminación (Kevin) & Ruta, regla de negocio para retirar el registro y RF por cotejar con su aporte. \\
+\texttt{GET /api/v1/inspecciones} &
+Compartir el estado de revisión entre puestos
+\cite[§§3 y 18]{eduardo-glmr-ref}. \\
+\texttt{POST /api/v1/inspecciones} &
+Registrar el inicio autorizado de la inspección
+\cite[§10]{eduardo-glmr-ref} y COM-01 \cite[§2]{bryan-glmr-com}. \\
+\texttt{GET /api/v1/inspecciones/}\allowbreak\texttt{\{inspeccionId\}} &
+Recuperar una inspección y su estado por UUID. Consulta existente en
+\texttt{InspeccionController} \cite[§18]{eduardo-glmr-ref}. \\
+\texttt{PATCH /api/v1/inspecciones/}\allowbreak\texttt{\{inspeccionId\}} &
+Cambiar el estado de la inspección según las transiciones del contrato. \\
+\texttt{DELETE /api/v1/inspecciones/}\allowbreak\texttt{\{inspeccionId\}} &
+Retirar una inspección registrada por error mientras esté
+\texttt{INICIADA}, conservando la auditoría. Regla propuesta en el taller. \\
 \hline
 \end{tabular}
-\end{center}
+\par\medskip
+}
+\end{minipage}\par
 
 \paragraph{Aporte y uso de IA.}
-Carlos Manotoa Alava estuvo a cargo del listado, sus parámetros de paginación,
-la solicitud y los ejemplos de Postman, el entorno y la matriz de trazabilidad.
-Se utilizó IA generativa para localizar fuentes, preparar el borrador del
-fragmento OpenAPI y los archivos de Postman, y redactar esta sección.
-
-\paragraph{Fuentes del aporte.}
-{\small\raggedright
-[1] GLMR (2026), \emph{PFC RTV. Referencia integral para GA-TL-02}, §§3, 10 y 18.\par
-[2] Stocker y Zimmermann (2023), \emph{API Refactoring to Patterns}, §3.3.
-DOI \texttt{10.1145/3628034.3628073}.\par
-[3] Wang et al. (2024), \emph{An empirical study on the state-of-the-art methods
-for requirement-to-code traceability link recovery}.
-DOI \texttt{10.1016/j.jksuci.2024.102118}.\par
-[4] GLMR (2026), \emph{Matriz de comunicaciones del sistema RTV}, FORM-TL-02, §2, COM-01.\par
-}
+Carlos Manotoa Alava diseñó el listado y su paginación, consolidó la
+colección, preparó el entorno y completó la trazabilidad.
+Carlos Manotoa Alava utilizó IA generativa como apoyo para buscar
+información, resolver problemas técnicos y preparar y verificar archivos
+de su aporte. Carlos revisó la versión final.

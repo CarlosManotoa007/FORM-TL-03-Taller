@@ -10,7 +10,7 @@
 
 ## Ejemplos compartidos con Postman
 
-La URL de listado y creación en Postman usa `{{baseUrl}}/api/v1/inspecciones`. El entorno de Carlos apunta a `http://127.0.0.1:8080`, el Gateway local declarado en el contrato, con el origen sin `/api/v1` ni barra final. `token` se exporta vacío. La captura de la primera importación muestra el puerto `8082` que usaba el servicio de Inspecciones en E1. [Contrato OpenAPI en curso](api/openapi.yaml) · [Referencia del PFC RTV, §13](https://github.com/BryanLomb/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC/blob/1f3ccab8737cd7a5bd065d22c29b0283f392bc2d/PFC-RTV-referencia-completa-para-GLMR.md#13-tecnologías-y-ejecución-local)
+El listado y la creación usan `{{baseUrl}}/api/v1/inspecciones`. El entorno de Carlos apunta a `http://127.0.0.1:8080`, el Gateway local declarado en el contrato, con el origen sin `/api/v1` ni barra final. `token` se exporta vacío. La captura de la primera importación muestra el puerto `8082` que usaba el servicio de Inspecciones en E1. [Contrato OpenAPI](api/openapi.yaml) · [Referencia del PFC RTV, §13](https://github.com/BryanLomb/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC/blob/1f3ccab8737cd7a5bd065d22c29b0283f392bc2d/PFC-RTV-referencia-completa-para-GLMR.md#13-tecnologías-y-ejecución-local)
 
 | Ejemplo OpenAPI | Consulta en Postman | Respuesta esperada |
 |---|---|---|
@@ -24,4 +24,4 @@ Los ejemplos de error del listado cubren `400` para `size=101`, `401` sin token,
 
 `docs/api/endpoints/carlos.yaml` contiene la operación `get` que figura bajo `/api/v1/inspecciones` en el contrato raíz. El listado hereda allí el esquema global `bearerAuth` y reutiliza `Inspeccion` y `Error`. Su solicitud de Postman usa Bearer con `{{token}}`. [Contrato OpenAPI](api/openapi.yaml)
 
-La [colección de integración](api/postman/rtv-inspecciones.postman_collection.json) reúne el listado, la creación, el cambio de estado, la consulta por ID y la eliminación. La creación conserva `Idempotency-Key` y ejemplos para un registro nuevo y para un reintento. La actualización conserva los ejemplos de transición y sus errores. [Aporte de creación](api/endpoints/bryan.yaml) · [Aporte de actualización](api/endpoints/eduardo.yaml)
+La [colección de integración](api/postman/rtv-inspecciones.postman_collection.json) reúne el listado, la creación, el cambio de estado, la consulta por ID y la eliminación. La creación conserva `Idempotency-Key` y ejemplos para un registro nuevo y para un reintento. La actualización conserva los ejemplos de transición y sus errores. La consulta individual y la eliminación usan la variable de ruta `inspeccionId`. La eliminación exitosa muestra `204` con cuerpo vacío. [Aporte de creación](api/endpoints/bryan.yaml) · [Aporte de actualización](api/endpoints/eduardo.yaml) · [Aporte de consulta y eliminación](api/endpoints/kevin.yaml)

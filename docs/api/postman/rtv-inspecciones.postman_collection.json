@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "FORM-TL-03 RTV - Inspecciones",
-    "description": "Colección de integración del taller. Incluye listado, creación y actualización. Selecciona el entorno FORM-TL-03 RTV - Local. El listado de ejemplo incluye el turno 123; la creación usa ese mismo turno y conserva la clave de idempotencia al reintentar. Pendientes de integrar: consulta por ID y eliminación.",
+    "description": "Colección del taller FORM-TL-03. Incluye listado paginado, creación, consulta por UUID, cambio de estado y eliminación. Selecciona el entorno FORM-TL-03 RTV - Local. Para reintentar una creación, conserva el turno y la clave de idempotencia.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
