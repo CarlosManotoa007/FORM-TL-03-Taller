@@ -1,0 +1,55 @@
+\paragraph{Diseño del recurso.}
+\texttt{inspecciones} nombra en plural la colección del dominio RTV. Añadir
+\texttt{\{inspeccionId\}} identifica un miembro mediante el UUID asignado por
+el servicio. El prefijo \texttt{/api/v1} indica la versión mayor del contrato
+en el Gateway y permite publicar una futura versión incompatible en otra ruta.
+Este diseño aplica el versionado por URL descrito por Serbout y Pautasso
+[K2, §4.2].
+
+\paragraph{Consulta y eliminación.}
+Ambos métodos operan sobre \texttt{/api/v1/inspecciones/\{inspeccionId\}}.
+\texttt{GET} recupera la representación y el estado vigente con
+\texttt{200 OK}. Es un método seguro e idempotente. \texttt{DELETE} retira el
+recurso de la API y responde \texttt{204 No Content}. Es idempotente porque el
+recurso sigue ausente si se reintenta, aunque el segundo intento reciba
+\texttt{404}. Ambas operaciones usan la misma ruta y se envían sin cuerpo
+[K1, §§9.2, 9.3.1, 9.3.5 y 15.3.5].
+
+Un UUID mal formado recibe \texttt{400}. Un token ausente o inválido recibe
+\texttt{401} con \texttt{WWW-Authenticate: Bearer}. Si el usuario autenticado
+carece del permiso de la operación, recibe \texttt{403}. Un UUID válido sin
+recurso asociado recibe \texttt{404}. Un fallo interno recibe \texttt{500}.
+Como regla propuesta para el taller, solo se permite retirar inspecciones
+\texttt{INICIADA}. Si ya están en ejecución o finalizadas se responde
+\texttt{409}. La operación conserva los registros de auditoría y la retirada
+se refleja en las consultas individuales y en el listado.
+
+\paragraph{Trazabilidad funcional.}
+La consulta por ID permite al personal autorizado recuperar una inspección
+concreta y conocer su estado. Tiene antecedente en
+\texttt{InspeccionController} del sistema de origen [K3, §18].
+La eliminación atiende la necesidad planteada en el taller de retirar
+una inspección iniciada por error con permiso de eliminación. Es una
+extensión de diseño pendiente de validación por el equipo y el docente.
+RF-03 documenta el control de acceso de ambas operaciones y RNF-06
+complementa la seguridad [K3, §§5 y 6].
+La referencia consultada carece de un RF numerado propio para estos casos.
+
+\paragraph{Aporte y uso de IA.}
+El aporte asignado a mi persona Kevin García comprende el diseño OpenAPI de la consulta
+y la eliminación, las solicitudes y ejemplos de Postman, la justificación
+REST y la consolidación del informe y su resumen para el SGA. Se utilizó
+ChatGPT (Codex) Sol 6.2 para mejorar la redacción del informe y de ayuda para agilizar el desarrollo de los endpoints.
+
+
+\paragraph{Fuentes del aporte.}
+{\small\raggedright
+[K1] R. Fielding, M. Nottingham y J. Reschke, eds. (2022),
+\emph{HTTP Semantics}, RFC~9110.
+DOI \href{https://doi.org/10.17487/RFC9110}{\texttt{10.17487/RFC9110}}.\par
+[K2] S. Serbout y C. Pautasso (2024), \emph{How Are Web APIs Versioned in
+Practice? A Large-Scale Empirical Study}. Journal of Web Engineering,
+23(4), 465--506.
+DOI \href{https://doi.org/10.13052/jwe1540-9589.2341}{\texttt{10.13052/jwe1540-9589.2341}}.\par
+[K3] \href{https://github.com/BryanLomb/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC/blob/1f3ccab8737cd7a5bd065d22c29b0283f392bc2d/PFC-RTV-referencia-completa-para-GLMR.md}{GLMR (2026), \emph{PFC RTV. Referencia integral para GA-TL-02}}, §§5, 6 y 18.\par
+}
