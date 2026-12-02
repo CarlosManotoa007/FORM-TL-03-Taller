@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\Large\bfseries GA-TL-04 --- FORM\par}
+{\large Diseño del contrato REST de inspecciones RTV\par}
+Aplicaciones Distribuidas \\
+Bryan Lombeida, Carlos Manotoa Alava, Eduardo Reinoso Vélez y Kevin García
+\end{center}
+
+\section{Alcance}
+El contrato describe cinco operaciones del microservicio de Inspecciones
+expuestas por el Gateway del sistema de Revisión Técnica Vehicular.
+El archivo \texttt{api/openapi.yaml} documenta las rutas, la autenticación,
+las estructuras y los ejemplos. La colección de Postman del equipo reúne
+las cinco solicitudes y sus respuestas de ejemplo.
+
+\section{Creación y esquemas}
+\input{latex/bryan}
+\clearpage
+\section{Listado, paginación y trazabilidad}
+\input{latex/carlos}
+\clearpage
+\section{Actualización, autenticación y errores}
+\input{latex/eduardo}
+\clearpage
+\section{Consulta individual y eliminación}
+\input{latex/kevin}
+\end{document}
