@@ -1,45 +1,34 @@
 \paragraph{Creación de inspecciones.}
-\texttt{POST /api/v1/inspecciones} devuelve \texttt{201} al registrar
-el inicio y \texttt{200} si la misma clave y el mismo turno recuperan
-la inspección existente. Devuelve \texttt{400} por una entrada inválida,
-\texttt{401} por un token ausente o inválido, \texttt{403} por falta de
-permiso, \texttt{404} si el turno no existe y \texttt{409} por un
-conflicto de negocio o idempotencia. \texttt{500} identifica un fallo
-inesperado; \texttt{502}, \texttt{503} y \texttt{504} distinguen una
-respuesta inválida de la dependencia, una indisponibilidad y un tiempo
-de espera agotado, respectivamente.
+\texttt{POST /api/v1/inspecciones} registra el inicio de una inspección y responde
+\texttt{201} con el recurso creado, o \texttt{200} si la misma clave y el mismo
+turno recuperan la inspección existente; ambos códigos cubren la creación y la
+repetición idempotente \cite[§§15.3.1 y 15.3.2]{bryan-rfc9110}. La clave viaja en
+la cabecera \texttt{Idempotency-Key}. Un cuerpo o identificador inválido devuelve
+\texttt{400}, un token ausente o vencido \texttt{401}, la falta de permiso
+\texttt{403}, un turno inexistente \texttt{404} y un conflicto de negocio o de
+idempotencia \texttt{409} \cite[§§15.5.1--15.5.5 y 15.5.10]{bryan-rfc9110}.
+\texttt{500} señala un fallo inesperado, mientras \texttt{502}, \texttt{503} y
+\texttt{504} distinguen una respuesta inválida, una dependencia no disponible y
+una espera agotada \cite[§§15.6.1--15.6.5]{bryan-rfc9110}.
 
 \paragraph{Estructuras y validaciones.}
-La solicitud exige un identificador de turno entero positivo de 64 bits
-y una clave de idempotencia de 1 a 128 caracteres. La clave permite
-reintentar sin duplicar una inspección. El esquema reutilizable de
-respuesta conserva el identificador del turno, los UUID de inspección
-y autorización, y el estado. El servicio confirma el inicio solo
-después de recibir una autorización válida y guardar la inspección.
+La solicitud exige un \texttt{turnoId} entero positivo de 64 bits y una clave de
+1 a 128 caracteres con letras, números, punto, guion o guion bajo, que permite
+reintentar sin duplicar el registro. La respuesta reutilizable conserva el turno,
+los UUID de inspección y autorización, y el estado; las demás operaciones del
+contrato reutilizan ese mismo esquema. El servicio confirma el inicio solo después
+de recibir una autorización válida y guardar la inspección en su base privada.
 
 \paragraph{Trazabilidad.}
-La operación atiende la necesidad de registrar el inicio de una
-inspección autorizada (flujo crítico de E1; comunicación COM-01 de
-FORM-TL-02). RF-03 restringe la creación a las cuentas con el permiso
-correspondiente y RNF-06 fija el rechazo de solicitudes sin credencial
-válida [1, §§5 y 6]. La referencia de E1 no asigna un RF numerado al
-registro del inicio, por lo que ese vínculo se documenta a partir del
-flujo crítico, no de un requisito propio.
+La operación atiende el registro del inicio autorizado de una inspección, flujo
+crítico de E1 y comunicación COM-01 del diseño de microservicios
+\cite[§10]{bryan-glmr-ref}, \cite[§2]{bryan-glmr-com}. RF-03 restringe la creación
+a las cuentas con el permiso correspondiente y RNF-06 exige rechazar las
+solicitudes sin credencial válida \cite[§§5 y 6]{bryan-glmr-ref}. La referencia no
+asigna un RF numerado al registro del inicio.
 
 \paragraph{Aporte y uso de IA.}
-Aporte de Bryan Lombeida: diseño del endpoint de creación, esquemas
-reutilizables, ejemplos en Postman y justificación técnica. Se usó
-OpenCode con IA generativa para revisar la rúbrica y el contrato de E1
-y preparar estos borradores.
-
-\paragraph{Fuentes del aporte.}
-{\small\raggedright
-[1] GLMR (2026), \emph{PFC RTV. Referencia integral para GA-TL-02}, §§5, 6 y 10.\par
-[2] R. Fielding, M. Nottingham y J. Reschke, eds. (2022), \emph{HTTP Semantics},
-RFC~9110, §§15.3.1, 15.3.2, 15.5.1, 15.5.2, 15.5.3, 15.5.5, 15.5.10, 15.6.1,
-15.6.3, 15.6.4 y 15.6.5.\par
-[3] M. Jones y D. Hardt (2012), \emph{The OAuth 2.0 Authorization Framework:
-Bearer Token Usage}, RFC~6750, §§2.1 y 3.\par
-[4] GLMR (2026), \emph{Matriz de comunicaciones del sistema RTV}, FORM-TL-02,
-§2, COM-01.\par
-}
+Aporte de Bryan Lombeida: diseño del endpoint de creación, esquemas reutilizables
+del recurso, ejemplos realistas y solicitud de Postman, junto con la justificación
+técnica de esta sección. Se usó OpenCode con IA generativa para revisar la rúbrica
+y el contrato de E1, y para preparar los borradores.
