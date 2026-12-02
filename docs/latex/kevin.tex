@@ -1,55 +1,37 @@
 \paragraph{Diseño del recurso.}
-\texttt{inspecciones} nombra en plural la colección del dominio RTV. Añadir
-\texttt{\{inspeccionId\}} identifica un miembro mediante el UUID asignado por
-el servicio. El prefijo \texttt{/api/v1} indica la versión mayor del contrato
-en el Gateway y permite publicar una futura versión incompatible en otra ruta.
-Este diseño aplica el versionado por URL descrito por Serbout y Pautasso
-[K2, §4.2].
+El plural \texttt{inspecciones} identifica la colección del dominio RTV.
+El parámetro obligatorio \texttt{\{inspeccionId\}} contiene el UUID asignado
+por el servicio a cada inspección. El prefijo \texttt{/api/v1} identifica la
+versión mayor del contrato y permite publicar una versión incompatible en
+otra ruta \cite[§4.2]{kevin-serbout-pautasso-2024}.
 
 \paragraph{Consulta y eliminación.}
-Ambos métodos operan sobre \texttt{/api/v1/inspecciones/\{inspeccionId\}}.
-\texttt{GET} recupera la representación y el estado vigente con
-\texttt{200 OK}. Es un método seguro e idempotente. \texttt{DELETE} retira el
-recurso de la API y responde \texttt{204 No Content}. Es idempotente porque el
-recurso sigue ausente si se reintenta, aunque el segundo intento reciba
-\texttt{404}. Ambas operaciones usan la misma ruta y se envían sin cuerpo
-[K1, §§9.2, 9.3.1, 9.3.5 y 15.3.5].
+Ambos métodos operan sobre
+\texttt{/api/v1/inspecciones/}\allowbreak\texttt{\{inspeccionId\}}.
+\texttt{GET} es seguro e idempotente. Devuelve \texttt{200 OK} con la
+representación y el estado vigente. \texttt{DELETE} retira la inspección
+del recurso público y devuelve \texttt{204 No Content}. Es idempotente
+porque el recurso sigue ausente tras un reintento, aunque este reciba
+\texttt{404} \cite[§§9.2, 9.3.1, 9.3.5 y 15.3.5]{eduardo-rfc9110}.
 
-Un UUID mal formado recibe \texttt{400}. Un token ausente o inválido recibe
-\texttt{401} con \texttt{WWW-Authenticate: Bearer}. Si el usuario autenticado
-carece del permiso de la operación, recibe \texttt{403}. Un UUID válido sin
-recurso asociado recibe \texttt{404}. Un fallo interno recibe \texttt{500}.
-Como regla propuesta para el taller, solo se permite retirar inspecciones
-\texttt{INICIADA}. Si ya están en ejecución o finalizadas se responde
-\texttt{409}. La operación conserva los registros de auditoría y la retirada
-se refleja en las consultas individuales y en el listado.
+Ambas operaciones exigen Bearer JWT. Devuelven \texttt{400} por UUID
+inválido, \texttt{401} por credencial ausente o inválida, \texttt{403} por
+falta de permiso, \texttt{404} si el recurso no existe y \texttt{500}
+ante un fallo interno. La eliminación se permite en estado
+\texttt{INICIADA} y devuelve \texttt{409} en los estados posteriores.
+Los registros de auditoría se conservan.
 
 \paragraph{Trazabilidad funcional.}
-La consulta por ID permite al personal autorizado recuperar una inspección
-concreta y conocer su estado. Tiene antecedente en
-\texttt{InspeccionController} del sistema de origen [K3, §18].
-La eliminación atiende la necesidad planteada en el taller de retirar
-una inspección iniciada por error con permiso de eliminación. Es una
-extensión de diseño pendiente de validación por el equipo y el docente.
-RF-03 documenta el control de acceso de ambas operaciones y RNF-06
-complementa la seguridad [K3, §§5 y 6].
-La referencia consultada carece de un RF numerado propio para estos casos.
+La consulta permite al personal autorizado recuperar una inspección
+concreta y conocer su estado. Su antecedente es
+\texttt{InspeccionController} \cite[§18]{eduardo-glmr-ref}.
+La eliminación permite retirar una inspección iniciada por error.
+Ambas operaciones aplican el control de acceso de RF-03 y el requisito
+de seguridad RNF-06 \cite[§§5 y 6]{eduardo-glmr-ref}. La referencia del
+PFC no asigna un RF específico a la consulta individual o a la eliminación.
 
 \paragraph{Aporte y uso de IA.}
-El aporte asignado a mi persona Kevin García comprende el diseño OpenAPI de la consulta
-y la eliminación, las solicitudes y ejemplos de Postman, la justificación
-REST y la consolidación del informe y su resumen para el SGA. Se utilizó
-ChatGPT (Codex) Sol 6.2 para mejorar la redacción del informe y de ayuda para agilizar el desarrollo de los endpoints.
-
-
-\paragraph{Fuentes del aporte.}
-{\small\raggedright
-[K1] R. Fielding, M. Nottingham y J. Reschke, eds. (2022),
-\emph{HTTP Semantics}, RFC~9110.
-DOI \href{https://doi.org/10.17487/RFC9110}{\texttt{10.17487/RFC9110}}.\par
-[K2] S. Serbout y C. Pautasso (2024), \emph{How Are Web APIs Versioned in
-Practice? A Large-Scale Empirical Study}. Journal of Web Engineering,
-23(4), 465--506.
-DOI \href{https://doi.org/10.13052/jwe1540-9589.2341}{\texttt{10.13052/jwe1540-9589.2341}}.\par
-[K3] \href{https://github.com/BryanLomb/GA-TL-02-FORM---Taller-Dise-o-de-Arquitectura-de-Microservicios-para-el-PFC/blob/1f3ccab8737cd7a5bd065d22c29b0283f392bc2d/PFC-RTV-referencia-completa-para-GLMR.md}{GLMR (2026), \emph{PFC RTV. Referencia integral para GA-TL-02}}, §§5, 6 y 18.\par
-}
+Mi persona, Kevin García diseñó las dos operaciones OpenAPI y sus solicitudes y
+ejemplos de Postman, justificó el diseño REST y consolidó el informe y
+su resumen para el SGA. Utilizó ChatGPT (Codex) como apoyo para la
+redacción y el desarrollo de los endpoints.
