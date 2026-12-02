@@ -714,6 +714,731 @@
           "body": "{\n  \"codigo\": \"TRANSICION_INVALIDA\",\n  \"mensaje\": \"La inspección en estado INICIADA no puede pasar a FINALIZADA.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
         }
       ]
+    },
+    {
+      "name": "Consultar una inspección por ID",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "inspecciones",
+            ":inspeccionId"
+          ],
+          "variable": [
+            {
+              "key": "inspeccionId",
+              "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+            }
+          ]
+        },
+        "description": "Recupera la representación de una inspección por su UUID. No requiere cuerpo."
+      },
+      "response": [
+        {
+          "name": "Devuelve la inspección identificada y su estado vigente.",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+                }
+              ]
+            },
+            "description": "Recupera la representación de una inspección por su UUID. No requiere cuerpo."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"inspeccionId\": \"b4fd4b48-f219-4f14-b44a-7cc8e1956789\",\n  \"turnoId\": 123,\n  \"autorizacionId\": \"d747ef3b-ef2d-4c55-8b87-f4a91ac01234\",\n  \"estado\": \"INICIADA\"\n}"
+        },
+        {
+          "name": "El identificador no tiene formato UUID.",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "id-invalido"
+                }
+              ]
+            },
+            "description": "Recupera la representación de una inspección por su UUID. No requiere cuerpo."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"La solicitud no cumple el formato esperado.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\",\n  \"detalles\": [\n    {\n      \"campo\": \"inspeccionId\",\n      \"motivo\": \"Debe tener formato UUID.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "El token Bearer está ausente, vencido o no es válido.",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+                }
+              ]
+            },
+            "description": "Recupera la representación de una inspección por su UUID. No requiere cuerpo."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"CREDENCIAL_INVALIDA\",\n  \"mensaje\": \"El token está ausente o no es válido.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        },
+        {
+          "name": "El usuario no tiene permiso para consultar inspecciones.",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+                }
+              ]
+            },
+            "description": "Recupera la representación de una inspección por su UUID. No requiere cuerpo."
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"PERMISO_INSUFICIENTE\",\n  \"mensaje\": \"El usuario no tiene permiso para consultar inspecciones.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        },
+        {
+          "name": "No existe una inspección con ese identificador.",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "00000000-0000-4000-8000-000000000404"
+                }
+              ]
+            },
+            "description": "Recupera la representación de una inspección por su UUID. No requiere cuerpo."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"INSPECCION_INEXISTENTE\",\n  \"mensaje\": \"No existe una inspección con el identificador indicado.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        },
+        {
+          "name": "Ocurrió un error interno inesperado al procesar la solicitud.",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+                }
+              ]
+            },
+            "description": "Recupera la representación de una inspección por su UUID. No requiere cuerpo."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"No se pudo procesar la solicitud. Intente de nuevo más tarde.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Eliminar una inspección",
+      "request": {
+        "method": "DELETE",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "inspecciones",
+            ":inspeccionId"
+          ],
+          "variable": [
+            {
+              "key": "inspeccionId",
+              "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+            }
+          ]
+        },
+        "description": "Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa devuelve 404. No requiere cuerpo."
+      },
+      "response": [
+        {
+          "name": "Inspección retirada del recurso público. Respuesta sin cuerpo.",
+          "originalRequest": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+                }
+              ]
+            },
+            "description": "Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa devuelve 404. No requiere cuerpo."
+          },
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "El identificador no tiene formato UUID.",
+          "originalRequest": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "id-invalido"
+                }
+              ]
+            },
+            "description": "Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa devuelve 404. No requiere cuerpo."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"La solicitud no cumple el formato esperado.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\",\n  \"detalles\": [\n    {\n      \"campo\": \"inspeccionId\",\n      \"motivo\": \"Debe tener formato UUID.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "El token Bearer está ausente, vencido o no es válido.",
+          "originalRequest": {
+            "method": "DELETE",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+                }
+              ]
+            },
+            "description": "Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa devuelve 404. No requiere cuerpo."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"CREDENCIAL_INVALIDA\",\n  \"mensaje\": \"El token está ausente o no es válido.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        },
+        {
+          "name": "El usuario no tiene permiso para eliminar inspecciones.",
+          "originalRequest": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+                }
+              ]
+            },
+            "description": "Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa devuelve 404. No requiere cuerpo."
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"PERMISO_INSUFICIENTE\",\n  \"mensaje\": \"El usuario no tiene permiso para eliminar inspecciones.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        },
+        {
+          "name": "No existe una inspección con ese identificador.",
+          "originalRequest": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "00000000-0000-4000-8000-000000000404"
+                }
+              ]
+            },
+            "description": "Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa devuelve 404. No requiere cuerpo."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"INSPECCION_INEXISTENTE\",\n  \"mensaje\": \"No existe una inspección con el identificador indicado.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        },
+        {
+          "name": "La inspección ya está en ejecución o finalizada.",
+          "originalRequest": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "00000000-0000-4000-8000-000000000409"
+                }
+              ]
+            },
+            "description": "Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa devuelve 404. No requiere cuerpo."
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ELIMINACION_NO_PERMITIDA\",\n  \"mensaje\": \"Solo se puede eliminar una inspección en estado INICIADA.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        },
+        {
+          "name": "Ocurrió un error interno inesperado al procesar la solicitud.",
+          "originalRequest": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/:inspeccionId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                ":inspeccionId"
+              ],
+              "variable": [
+                {
+                  "key": "inspeccionId",
+                  "value": "b4fd4b48-f219-4f14-b44a-7cc8e1956789"
+                }
+              ]
+            },
+            "description": "Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa devuelve 404. No requiere cuerpo."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"No se pudo procesar la solicitud. Intente de nuevo más tarde.\",\n  \"idSolicitud\": \"7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47\"\n}"
+        }
+      ]
     }
   ]
 }
