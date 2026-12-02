@@ -1,8 +1,21 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=24mm]{geometry}
+\usepackage[margin=20mm]{geometry}
+\usepackage[backend=biber,style=ieee]{biblatex}
 \usepackage[hidelinks]{hyperref}
+\IfFileExists{referencias/bryan.bib}{\addbibresource{referencias/bryan.bib}}{}
+\IfFileExists{referencias/carlos.bib}{\addbibresource{referencias/carlos.bib}}{}
+\addbibresource{referencias/eduardo.bib}
+\addbibresource{referencias/kevin.bib}
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldsource=entrykey,match=\regexp{^eduardo-rfc9110$},final]
+      \step[fieldset=doi,fieldvalue={10.17487/RFC9110}]
+    }
+  }
+}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \emergencystretch=3em
@@ -24,13 +37,11 @@ las cinco solicitudes y sus respuestas de ejemplo.
 
 \section{Creación y esquemas}
 \input{latex/bryan}
-\clearpage
 \section{Listado, paginación y trazabilidad}
 \input{latex/carlos}
-\clearpage
 \section{Actualización, autenticación y errores}
 \input{latex/eduardo}
-\clearpage
 \section{Consulta individual y eliminación}
 \input{latex/kevin}
+\printbibliography[title={Referencias}]
 \end{document}
