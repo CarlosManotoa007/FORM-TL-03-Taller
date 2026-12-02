@@ -1,16 +1,4 @@
-# Contrato OpenAPI del PFC — consolidación en curso.
-#
-# Pendiente de integrar (responsables del equipo):
-#   - La consulta por identificador y la eliminación (Kevin), en
-#     docs/api/endpoints/kevin.yaml.
-#
-# Ya integrados: creación (Bryan), listado (Carlos), actualización (Eduardo),
-# components/schemas/Error y components/securitySchemes/bearerAuth (fuentes en
-# docs/api/schemas/errores.yaml y seguridad.yaml).
-#
-# Cada integrante trabaja en docs/api/endpoints/<integrante>.yaml y en
-# docs/api/schemas/*.yaml. Este archivo es la versión consolidada y de una sola
-# pieza que se valida en Swagger Editor y se exporta como openapi.yaml.
+# Contrato OpenAPI consolidado del PFC.
 openapi: 3.0.3
 info:
   title: API REST del Sistema de Revisión Técnica Vehicular (RTV)
@@ -23,9 +11,8 @@ info:
     Reglas del contrato:
     - Las rutas se versionan en el prefijo /api/v1.
     - Los recursos se nombran en plural y el verbo HTTP expresa la operación.
-    - Esta versión incorpora la creación, el listado paginado y la
-      actualización del estado. La consulta por identificador y la eliminación
-      se añadirán al consolidar el resto del contrato.
+    - Esta versión incorpora la creación, el listado paginado, la consulta
+      por identificador, la actualización del estado y la eliminación.
     - Los errores usan un único esquema compartido, Error, en todos los
       endpoints.
     - Las rutas protegidas exigen un token Bearer JWT.
@@ -411,6 +398,185 @@ paths:
               example:
                 codigo: TRANSICION_INVALIDA
                 mensaje: La inspección en estado INICIADA no puede pasar a FINALIZADA.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+        '500':
+          description: Ocurrió un error interno inesperado al procesar la solicitud.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: No se pudo procesar la solicitud. Intente de nuevo más tarde.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+    get:
+      operationId: consultarInspeccion
+      tags:
+        - Inspecciones
+      summary: Consultar una inspección por ID
+      description: Recupera la representación de una inspección por su UUID. No requiere cuerpo.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: inspeccionId
+          in: path
+          required: true
+          description: Identificador de la inspección, asignado por el servicio de Inspecciones.
+          schema:
+            type: string
+            format: uuid
+          example: b4fd4b48-f219-4f14-b44a-7cc8e1956789
+      responses:
+        '200':
+          description: Devuelve la inspección identificada y su estado vigente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inspeccion'
+              example:
+                inspeccionId: b4fd4b48-f219-4f14-b44a-7cc8e1956789
+                turnoId: 123
+                autorizacionId: d747ef3b-ef2d-4c55-8b87-f4a91ac01234
+                estado: INICIADA
+        '400':
+          description: El identificador no tiene formato UUID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: La solicitud no cumple el formato esperado.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+                detalles:
+                  - campo: inspeccionId
+                    motivo: Debe tener formato UUID.
+        '401':
+          description: El token Bearer está ausente, vencido o no es válido.
+          headers:
+            WWW-Authenticate:
+              description: Esquema de autenticación requerido.
+              schema:
+                type: string
+              example: Bearer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: CREDENCIAL_INVALIDA
+                mensaje: El token está ausente o no es válido.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+        '403':
+          description: El usuario no tiene permiso para consultar inspecciones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: PERMISO_INSUFICIENTE
+                mensaje: El usuario no tiene permiso para consultar inspecciones.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+        '404':
+          description: No existe una inspección con ese identificador.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: INSPECCION_INEXISTENTE
+                mensaje: No existe una inspección con el identificador indicado.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+        '500':
+          description: Ocurrió un error interno inesperado al procesar la solicitud.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: No se pudo procesar la solicitud. Intente de nuevo más tarde.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+    delete:
+      operationId: eliminarInspeccion
+      tags:
+        - Inspecciones
+      summary: Eliminar una inspección
+      description: Retira una inspección en estado INICIADA. Los estados EN_EJECUCION y FINALIZADA se rechazan
+        con 409. Los registros de auditoría se conservan. Repetir la solicitud tras una eliminación exitosa
+        devuelve 404. No requiere cuerpo.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: inspeccionId
+          in: path
+          required: true
+          description: Identificador de la inspección, asignado por el servicio de Inspecciones.
+          schema:
+            type: string
+            format: uuid
+          example: b4fd4b48-f219-4f14-b44a-7cc8e1956789
+      responses:
+        '204':
+          description: Inspección retirada del recurso público. Respuesta sin cuerpo.
+        '400':
+          description: El identificador no tiene formato UUID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: La solicitud no cumple el formato esperado.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+                detalles:
+                  - campo: inspeccionId
+                    motivo: Debe tener formato UUID.
+        '401':
+          description: El token Bearer está ausente, vencido o no es válido.
+          headers:
+            WWW-Authenticate:
+              description: Esquema de autenticación requerido.
+              schema:
+                type: string
+              example: Bearer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: CREDENCIAL_INVALIDA
+                mensaje: El token está ausente o no es válido.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+        '403':
+          description: El usuario no tiene permiso para eliminar inspecciones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: PERMISO_INSUFICIENTE
+                mensaje: El usuario no tiene permiso para eliminar inspecciones.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+        '404':
+          description: No existe una inspección con ese identificador.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: INSPECCION_INEXISTENTE
+                mensaje: No existe una inspección con el identificador indicado.
+                idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
+        '409':
+          description: La inspección ya está en ejecución o finalizada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ELIMINACION_NO_PERMITIDA
+                mensaje: Solo se puede eliminar una inspección en estado INICIADA.
                 idSolicitud: 7c1d2a9e-3b54-4f0a-9a63-5d2f8e1b0c47
         '500':
           description: Ocurrió un error interno inesperado al procesar la solicitud.
